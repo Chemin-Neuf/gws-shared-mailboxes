@@ -4,7 +4,7 @@ applyTo: "**"
 <!-- AUTO-SYNCED from github.com/Chemin-Neuf/dev-standards DO NOT EDIT HERE - edit in dev-standards and re-sync -->
 <!--
   Chemin-Neuf dev-standards - global rules
-  Last Updated: 2026-11-11
+  Last Updated: 2026-11-25
   Original Author: Claude Sonnet 4.6 (Anthropic / GitHub Copilot)
   Major Contributors: Gemini 3.8 Flash (Google / GitHub Copilot), GitHub Copilot (model not exposed)
   This file is AI-generated operational instructions for use by AI coding assistants.
@@ -25,7 +25,7 @@ applyTo: "**"
 | Date Formats | Filenames: `YYYYMMDD` for sortable dates; text: `YYYY-MM-DD` |
 | Windows Mapped Drives | Verify and explicitly use the workspace's mapped drive-letter path; do not assume a supplied UNC path preserves how it was opened |
 | Design Principles | DRY, Simplicity, Single Source of Truth, No Magic Values, Safe File Output, No Legacy by Default |
-| AI Attribution | Record model name in file header when AI wrote or significantly changed the file |
+| AI Attribution | Record model name in file header when AI wrote or significantly changed the file; get it from the `model-id` skill |
 | Security Baseline | No secrets in tracked files; credentials from env/vault/prompt; validate all external input |
 | Semantic Versioning | MAJOR.MINOR.PATCH; start at 1.0.0; HTML documents use last-updated date instead |
 | Git Commit Conventions | TBD |
@@ -117,6 +117,9 @@ Apply these principles in all code and documentation:
 When AI substantially assists in creating or modifying a file, record attribution in the file header:
 - `Original Author: [Model name]` - if AI wrote the initial version
 - `Major Contributors: [Model names]` - if AI made significant changes
+
+Determine `[Model name]` with the `model-id` skill (`.claude/skills/model-id/SKILL.md`) and use its result as written.
+Never fill in a model name from memory or by inference; if the skill returns `UNKNOWN`, follow its fallback instead.
 
 Applies to: scripts, modules, documentation, configuration files.
 

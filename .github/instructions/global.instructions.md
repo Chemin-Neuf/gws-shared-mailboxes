@@ -4,7 +4,7 @@ applyTo: "**"
 <!-- AUTO-SYNCED from github.com/Chemin-Neuf/dev-standards DO NOT EDIT HERE - edit in dev-standards and re-sync -->
 <!--
   Chemin-Neuf dev-standards - global rules
-  Last Updated: 2026-11-25
+  Last Updated: 2026-12-01
   Original Author: Claude Sonnet 4.6 (Anthropic / GitHub Copilot)
   Major Contributors: Gemini 3.8 Flash (Google / GitHub Copilot), GitHub Copilot (model not exposed)
   This file is AI-generated operational instructions for use by AI coding assistants.
@@ -98,7 +98,7 @@ Apply these principles in all code and documentation:
 - **Power User Friendly**: Make behavior configurable where the tool type supports it; see language-specific rules for placement conventions
 - **No Magic Values**: Never embed literal values - file paths, thresholds, names, flags - directly in the code logic; every configurable value must be declared as a named variable in the configuration section near the top of the file, where it is visible and easy to change; see language-specific rules for placement
 - **Maintainability**: Write for the next person; use clear names and consistent patterns
-- **Safe File Output**: Before writing to a file, always check whether it already exists; never overwrite or delete silently - require user confirmation or an explicit opt-in parameter (e.g. `-Force` / `--overwrite`) that defaults to disabled; see language-specific rules for implementation
+- **Safe File Output**: Before writing to a file, check whether it already exists. A dedicated updater whose primary purpose is to update specific, documented target files, or a bounded file operation for which a dry run has no useful meaning, must perform that intended operation by default and create a recoverable backup before changing existing content. Keep this default limited to documented targets and actions; it does not authorize unrelated changes or deletions. For unexpected existing output destinations, never overwrite silently - require user confirmation or an explicit opt-in parameter (e.g. `-Force` / `--overwrite`) that defaults to disabled; see language-specific rules for implementation
 - **No Legacy Support by Default**: Do not add backwards compatibility or legacy file format support unless explicitly requested; legacy constraints must be stated as a requirement, not assumed
 
 ## Script Placement
